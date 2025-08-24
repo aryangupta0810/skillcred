@@ -1,168 +1,245 @@
-# AI Virtual Shopping Assistant
+# 🚀 Product Price Predictor
 
-A fully functional e-commerce website with AI-powered shopping recommendations, built with React, TypeScript, and Tailwind CSS. The application integrates with Google's Gemini AI API to provide personalized shopping experiences.
+An AI-powered product price prediction system that combines machine learning regression with Google Gemini API for intelligent anomaly detection and explanation.
 
-## 🚀 Features
+## ✨ Features
 
-### Core Functionality
-- **AI-Powered Shopping Assistant**: Chat with Gemini AI for personalized recommendations
-- **Smart Product Filtering**: Advanced filters based on budget, style, category, and preferences
-- **Personalized User Experience**: User preferences management with localStorage persistence
-- **Shopping Cart Management**: Full cart functionality with AI-powered insights
-- **Responsive Design**: Mobile-first design with modern UI/UX
+- **Data Collection**: Automated scraping from FakeStoreAPI
+- **ML Pipeline**: Comprehensive model training with multiple algorithms
+- **Price Prediction**: Real-time price estimation based on product features
+- **AI Analysis**: Gemini-powered anomaly detection and explanation
+- **Beautiful UI**: Modern, responsive web interface
+- **Model Persistence**: Save and load trained models
 
-### AI Integration
-- **Product Recommendations**: AI suggests products based on user preferences
-- **Cart Analysis**: AI analyzes shopping cart and provides optimization tips
-- **Style Analysis**: AI understands user style and provides fashion advice
-- **Shopping Guidance**: Conversational AI assistant for shopping queries
+## 🏗️ Architecture
 
-### Technical Features
-- **TypeScript**: Full type safety and better development experience
-- **Context API**: Efficient state management with React Context
-- **Responsive Grid**: Tailwind CSS powered responsive layouts
-- **Mock API Services**: Simulated Shopify and Gemini API integration
-- **Local Storage**: Persistent user preferences and cart data
+```
+product-price-predictor/
+│── data/                    # Data collection and storage
+│   ├── collect_data.py     # API scraping script
+│   └── products.csv        # Collected dataset
+│── notebooks/              # Jupyter notebooks
+│   ├── train_model.ipynb  # Model training notebook
+│   └── train_model.py     # Python script version
+│── templates/              # Flask templates
+│   └── index.html         # Main web interface
+│── app.py                 # Flask web application
+│── price_model.pkl        # Trained ML model
+│── price_scaler.pkl       # Feature scaler
+│── model_info.json        # Model metadata
+│── requirements.txt        # Python dependencies
+│── README.md              # This file
+```
 
 ## 🛠️ Tech Stack
 
-- **Frontend**: React 18 + TypeScript
-- **Styling**: Tailwind CSS
-- **Icons**: Lucide React
-- **AI**: Google Gemini API
-- **State Management**: React Context + useReducer
-- **Routing**: React Router DOM
-- **Build Tool**: Create React App
+- **Python 3.10+**
+- **Machine Learning**: scikit-learn, pandas, numpy
+- **Web Framework**: Flask
+- **AI Integration**: Google Gemini API
+- **Data Visualization**: matplotlib, seaborn
+- **Model Persistence**: joblib
+- **Frontend**: Bootstrap 5, HTML5, CSS3, JavaScript
 
-## 📁 Project Structure
+## 📋 Prerequisites
 
-```
-src/
-├── components/              # Reusable UI components
-│   ├── Header.tsx          # Navigation and search
-│   ├── Footer.tsx          # Site footer
-│   ├── ProductCard.tsx     # Product display card
-│   ├── Filters.tsx         # Product filtering
-│   └── ChatUI.tsx          # AI chat interface
-├── contexts/                # React Context providers
-│   ├── CartContext.tsx     # Shopping cart state
-│   └── UserPreferencesContext.tsx  # User preferences
-├── pages/                   # Main page components
-│   ├── Home.tsx            # Landing page
-│   ├── Products.tsx        # Product catalog
-│   ├── ProductDetail.tsx   # Individual product view
-│   ├── Cart.tsx            # Shopping cart
-│   └── Chat.tsx            # AI assistant
-├── services/                # API and external services
-│   ├── geminiService.ts    # Gemini AI integration
-│   └── shopifyService.ts   # Mock Shopify API
-├── App.tsx                  # Main app component
-└── index.tsx               # Entry point
-```
+1. **Python 3.10 or higher**
+2. **Google Gemini API Key** ([Get it here](https://makersuite.google.com/app/apikey))
+3. **Git** (for cloning the repository)
 
-## 🚀 Getting Started
+## 🚀 Quick Start
 
-### Prerequisites
-- Node.js (v16 or higher)
-- npm or yarn
-- Google Gemini API key (optional for full AI functionality)
-
-### Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone <repository-url>
-   cd ai-virtual-shopping-assistant
-   ```
-
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
-
-3. **Set up environment variables** (optional)
-   Create a `.env` file in the root directory:
-   ```env
-   REACT_APP_GEMINI_API_KEY=your_gemini_api_key_here
-   ```
-
-4. **Start the development server**
-   ```bash
-   npm start
-   ```
-
-5. **Open your browser**
-   Navigate to `http://localhost:3000`
-
-### Building for Production
+### 1. Clone and Setup
 
 ```bash
-npm run build
+# Clone the repository
+git clone <your-repo-url>
+cd product-price-predictor
+
+# Create virtual environment
+python -m venv venv
+
+# Activate virtual environment
+# Windows
+venv\Scripts\activate
+# macOS/Linux
+source venv/bin/activate
+
+# Install dependencies
+pip install -r requirements.txt
 ```
 
-## 🔧 Configuration
+### 2. Set Environment Variables
 
-### Gemini AI API Setup
+```bash
+# Windows
+set GEMINI_API_KEY=your_actual_api_key_here
 
-1. Go to [Google AI Studio](https://makersuite.google.com/app/apikey)
-2. Create a new API key
-3. Add it to your `.env` file:
-   ```env
-   REACT_APP_GEMINI_API_KEY=your_api_key_here
+# macOS/Linux
+export GEMINI_API_KEY=your_actual_api_key_here
+```
+
+### 3. Collect Data
+
+```bash
+# Run data collection script
+python data/collect_data.py
+```
+
+This will:
+- Fetch product data from FakeStoreAPI
+- Process and clean the data
+- Save to `data/products.csv`
+
+### 4. Train the Model
+
+#### Option A: Run Python Script
+```bash
+python notebooks/train_model.py
+```
+
+#### Option B: Use Jupyter Notebook
+```bash
+# Start Jupyter
+jupyter notebook notebooks/train_model.ipynb
+```
+
+The training will:
+- Load and explore the dataset
+- Train multiple regression models
+- Compare performance metrics
+- Save the best model as `price_model.pkl`
+- Save the scaler as `price_scaler.pkl`
+
+### 5. Start the Web Application
+
+```bash
+python app.py
+```
+
+Open your browser and navigate to: `http://localhost:5000`
+
+## 📊 Model Training Details
+
+### Features Used
+- **rating_count**: Number of product ratings
+- **rating_rate**: Average rating (0-5 stars)
+- **title_length**: Number of characters in product title
+- **description_length**: Number of characters in description
+- **category_encoded**: Encoded product category
+
+### Algorithms Tested
+1. **Linear Regression**
+2. **Ridge Regression**
+3. **Lasso Regression**
+4. **Random Forest**
+5. **Gradient Boosting**
+
+### Model Selection
+The system automatically selects the best model based on **RMSE (Root Mean Square Error)** and provides comprehensive performance metrics.
+
+## 🌐 Web Application Usage
+
+### 1. Input Product Specifications
+- **Rating Count**: Number of ratings the product has received
+- **Rating Rate**: Average rating (0-5 stars)
+- **Title Length**: Number of characters in the product title
+- **Description Length**: Number of characters in the description
+- **Category**: Product category (men's clothing, electronics, etc.)
+
+### 2. Get Predictions
+- **Price Prediction**: ML model output in USD
+- **AI Analysis**: Gemini-powered explanation of the prediction
+- **Anomaly Detection**: Identifies unusual patterns or pricing
+
+### 3. Features
+- Real-time predictions
+- Beautiful, responsive UI
+- Input validation
+- Loading indicators
+- Error handling
+- Model performance display
+
+## 🔧 API Endpoints
+
+### Health Check
+```
+GET /api/health
+```
+Returns application status and model loading status.
+
+### Model Information
+```
+GET /api/model-info
+```
+Returns trained model details and performance metrics.
+
+### Price Prediction
+```
+POST /predict
+Content-Type: application/json
+
+{
+    "rating_count": 100,
+    "rating_rate": 4.5,
+    "title_length": 50,
+    "description_length": 200,
+    "category_encoded": 2
+}
+```
+
+## 📈 Model Performance
+
+The system provides comprehensive model evaluation:
+- **RMSE**: Root Mean Square Error (lower is better)
+- **MAE**: Mean Absolute Error
+- **R² Score**: Coefficient of determination (higher is better)
+- **Feature Importance**: Understanding of feature contributions
+
+## 🚨 Troubleshooting
+
+### Common Issues
+
+1. **Model Not Found Error**
    ```
+   ❌ Error loading model: [Errno 2] No such file or directory
+   ```
+   **Solution**: Run the training script first to generate the model files.
 
-### Customizing Mock Data
+2. **Gemini API Error**
+   ```
+   Unable to generate anomaly explanation: API key not valid
+   ```
+   **Solution**: Set the correct `GEMINI_API_KEY` environment variable.
 
-Edit `src/services/shopifyService.ts` to modify:
-- Product catalog
-- Categories and collections
-- Mock API responses
+3. **Data Collection Failed**
+   ```
+   Failed to fetch data. Status code: 429
+   ```
+   **Solution**: Wait a few minutes and try again (rate limiting).
 
-## 🎯 Usage
+4. **Port Already in Use**
+   ```
+   Address already in use
+   ```
+   **Solution**: Change the port in `app.py` or kill the existing process.
 
-### For Users
+### Performance Tips
 
-1. **Set Your Preferences**: Go to the Chat page and set your budget, size, style tags, and favorite colors
-2. **Browse Products**: Use filters and search to find items
-3. **Chat with AI**: Ask the AI assistant for recommendations
-4. **Manage Cart**: Add/remove items and get AI-powered cart insights
+- Use a virtual environment to avoid dependency conflicts
+- Ensure sufficient RAM for model training (recommended: 4GB+)
+- For production, consider using Gunicorn or uWSGI instead of Flask's development server
 
-### For Developers
+## 🔮 Future Enhancements
 
-1. **Adding New Components**: Create components in the `components/` directory
-2. **Extending AI Features**: Modify `geminiService.ts` for additional AI functionality
-3. **Customizing Styles**: Update Tailwind configuration in `tailwind.config.js`
-4. **Adding New Pages**: Create new page components and add routes in `App.tsx`
-
-## 🎨 Customization
-
-### Colors and Theme
-Modify `tailwind.config.js` to customize:
-- Primary and secondary color schemes
-- Font families
-- Animation durations
-- Custom spacing and breakpoints
-
-### Component Styling
-All components use Tailwind CSS classes and can be easily customized by modifying the className props.
-
-## 🔒 Security Notes
-
-- API keys should never be committed to version control
-- Use environment variables for sensitive configuration
-- Implement proper authentication in production
-- Validate all user inputs
-
-## 🚧 Future Enhancements
-
-- [ ] Real Shopify API integration
-- [ ] User authentication and accounts
-- [ ] Payment processing (Stripe integration)
-- [ ] Advanced AI features (image recognition, style matching)
-- [ ] Mobile app (React Native)
-- [ ] Analytics and tracking
-- [ ] Multi-language support
-- [ ] Dark mode theme
+- [ ] Support for more product APIs
+- [ ] Advanced feature engineering
+- [ ] Model versioning and A/B testing
+- [ ] Real-time model retraining
+- [ ] Docker containerization
+- [ ] Cloud deployment scripts
+- [ ] Additional ML algorithms
+- [ ] Batch prediction API
 
 ## 🤝 Contributing
 
@@ -178,19 +255,20 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 🙏 Acknowledgments
 
-- [Google Gemini AI](https://ai.google.dev/) for AI capabilities
-- [Tailwind CSS](https://tailwindcss.com/) for styling
-- [Lucide React](https://lucide.dev/) for icons
-- [Unsplash](https://unsplash.com/) for sample images
+- **FakeStoreAPI** for providing product data
+- **Google Gemini** for AI-powered analysis
+- **scikit-learn** team for the excellent ML library
+- **Flask** community for the web framework
 
 ## 📞 Support
 
-For support and questions:
-- Create an issue in the repository
-- Check the documentation
-- Review the code examples
+If you encounter any issues or have questions:
+
+1. Check the troubleshooting section above
+2. Review the error logs in the console
+3. Open an issue on GitHub
+4. Check the model training output for insights
 
 ---
 
-**Note**: This is a demonstration project. For production use, implement proper security measures, error handling, and real API integrations.
-
+**Happy Predicting! 🎯✨**
